@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dokkai Mondai 55+ N2 - 問題IV Trường văn (Bài 5–8)</title>
+  <style>
+    :root {
+      --pink-dark: #c95679;
+      --pink-mid: #e28da7;
+      --pink-soft: #fff0f4;
+      --pink-border: #f3cdd9;
+      --text-main: #2f2327;
+      --text-sub: #7a5f68;
+      --ok-bg: #e8f8ee;
+      --ok-border: #2f9e5b;
+      --ok-text: #1c5c36;
+      --err-bg: #fdeaea;
+      --err-border: #d94848;
+      --err-text: #7d2323;
+      --reading-size: 17.5px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+      min-height: 100vh;
+      color: var(--text-main);
+      padding: 20px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 228, 236, 0.95) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(248, 187, 208, 0.85) 0%, transparent 45%),
+        linear-gradient(135deg, #fde2e9 0%, #f8d4e0 50%, #f5e1ea 100%);
+      overflow-x: hidden;
+    }
+
+    .petal {
+      position: fixed;
+      top: -30px;
+      background: linear-gradient(135deg, #ffc2d4 0%, #ff9ebb 100%);
+      border-radius: 150% 0 150% 0;
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 0;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0.75; }
+      100% { transform: translateY(105vh) rotate(360deg) translateX(55px); opacity: 0.15; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 26px;
+      padding: 26px 30px 30px;
+      box-shadow: 0 20px 50px rgba(201, 86, 121, 0.2);
+      backdrop-filter: blur(8px);
+    }
+
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1.5px solid #f4d5df;
+      margin-bottom: 18px;
+    }
+
+    .brand-title { font-size: 20px; font-weight: 800; color: var(--pink-dark); display: flex; align-items: center; gap: 8px; }
+    .brand-sub { font-size: 13px; color: var(--text-sub); font-weight: 600; margin-top: 2px; }
+
+    .toolbar { display: flex; align-items: center; gap: 8px; }
+    .tool-btn { border: 1.5px solid var(--pink-border); background: var(--pink-soft); color: var(--pink-dark); font-weight: 700; font-size: 14px; padding: 7px 12px; border-radius: 10px; cursor: pointer; transition: all 0.18s; }
+    .tool-btn:hover { background: #ffe2ea; }
+
+    .nav-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+    @media (max-width: 640px) { .nav-tabs { grid-template-columns: repeat(2, 1fr); } }
+    .tab-btn { border: none; border-radius: 14px; padding: 11px 8px; font-size: 14px; font-weight: 700; cursor: pointer; background: var(--pink-soft); color: var(--pink-dark); transition: all 0.2s; }
+    .tab-btn.active { background: var(--pink-dark); color: #fff; box-shadow: 0 6px 16px rgba(201, 86, 121, 0.28); }
+    .tab-btn:hover:not(.active) { background: #ffe2ea; }
+
+    .intro-box { font-size: 15px; color: #5c3d47; background: #fff0f4; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; line-height: 1.6; }
+
+    .passage-card { background: #fff9fb; border: 1.5px solid var(--pink-border); border-left: 6px solid var(--pink-dark); border-radius: 18px; padding: 22px 24px; margin-bottom: 20px; }
+    .passage-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+    .badge { display: inline-block; background: var(--pink-dark); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .source-text { font-size: 13px; color: var(--text-sub); font-style: italic; }
+
+    .paragraph-block { margin-bottom: 14px; }
+    .paragraph-block:last-child { margin-bottom: 0; }
+    .jp-text { font-size: var(--reading-size); line-height: 1.9; color: #24191c; }
+    .jp-text u { text-decoration: none; border-bottom: 2.5px solid var(--pink-dark); padding-bottom: 1px; font-weight: 700; color: #b0305a; }
+
+    .vi-trans { display: none; margin-top: 8px; padding: 10px 14px; background: #fff0f4; border-radius: 10px; font-size: calc(var(--reading-size) - 2px); line-height: 1.6; color: #5d3e48; border-left: 3px solid var(--pink-mid); }
+    .vi-trans.show { display: block; animation: fadeIn 0.25s ease; }
+
+    .notes-box { margin-top: 14px; padding-top: 10px; border-top: 1px dashed #e7bdcc; font-size: 13.5px; color: var(--text-sub); line-height: 1.6; }
+
+    .question-card { background: #fff; border: 1.5px solid #f0d7e0; border-radius: 18px; padding: 18px 20px; margin-bottom: 14px; }
+    .q-title { font-size: calc(var(--reading-size) - 0.5px); font-weight: 800; color: var(--pink-dark); margin-bottom: 4px; }
+    .q-vi { font-size: 14px; color: var(--text-sub); margin-bottom: 12px; display: none; }
+    .q-vi.show { display: block; }
+
+    .options-grid { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn { text-align: left; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #ebd0da; background: #fff; font-size: calc(var(--reading-size) - 1.5px); line-height: 1.5; color: var(--text-main); cursor: pointer; transition: all 0.18s; display: flex; gap: 10px; align-items: flex-start; }
+    .opt-num { font-weight: 800; color: var(--pink-dark); min-width: 22px; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--pink-dark); background: #fff6f9; transform: translateY(-1px); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+    .opt-btn.correct .opt-num { color: var(--ok-text); }
+    .opt-btn.wrong { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+    .opt-btn.wrong .opt-num { color: var(--err-text); }
+
+    .q-exp-box { display: none; margin-top: 10px; padding: 10px 14px; background: #fff9fb; border-left: 3px solid var(--pink-dark); border-radius: 8px; font-size: 14.5px; line-height: 1.6; color: #4b363d; }
+    .q-exp-box.show { display: block; animation: fadeIn 0.25s ease; }
+
+    .action-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+    .toggle-btn { flex: 1; min-width: 170px; border: none; border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 700; cursor: pointer; background: var(--pink-soft); color: var(--pink-dark); border: 1.5px solid var(--pink-border); transition: all 0.18s; }
+    .toggle-btn.active { background: var(--pink-dark); color: #fff; border-color: var(--pink-dark); }
+    .toggle-btn:hover:not(.active) { background: #ffe2ea; }
+
+    .panel { display: none; background: #fff9fb; border: 1.5px dashed #e5b3c4; border-radius: 16px; padding: 18px 20px; margin-bottom: 16px; font-size: 15px; line-height: 1.65; }
+    .panel.show { display: block; animation: fadeIn 0.25s ease; }
+    .panel-title { font-size: 15px; font-weight: 800; color: var(--pink-dark); margin-bottom: 10px; }
+
+    table.vocab-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    table.vocab-table th, table.vocab-table td { padding: 9px 10px; border-bottom: 1px solid #f2d5df; text-align: left; }
+    table.vocab-table th { background: #ffe9f0; color: var(--pink-dark); font-weight: 800; }
+    .hv-tag { font-size: 12px; font-weight: 700; color: var(--pink-dark); background: #fff0f4; padding: 2px 7px; border-radius: 6px; }
+
+    .footer-nav { display: flex; justify-content: space-between; margin-top: 10px; gap: 10px; }
+    .nav-step-btn { border: none; background: var(--pink-dark); color: #fff; font-weight: 700; font-size: 14px; padding: 11px 20px; border-radius: 12px; cursor: pointer; transition: all 0.2s; }
+    .nav-step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .nav-step-btn:hover:not(:disabled) { background: #b44668; }
+
+    .finish-screen { display: none; text-align: center; padding: 40px 24px; background: #fff9fb; border: 1.5px solid var(--pink-border); border-radius: 22px; margin: 10px 0 18px; animation: fadeIn 0.35s ease; }
+    .finish-screen.show { display: block; }
+    .finish-icon { font-size: 60px; margin-bottom: 12px; }
+    .finish-title { font-size: 26px; font-weight: 800; color: var(--pink-dark); margin-bottom: 12px; }
+    .finish-score { display: inline-block; font-size: 19px; font-weight: 800; color: var(--ok-text); background: var(--ok-bg); border: 1.5px solid var(--ok-border); padding: 8px 22px; border-radius: 999px; margin-bottom: 16px; }
+    .finish-msg { font-size: 16px; color: var(--text-sub); line-height: 1.7; margin-bottom: 24px; }
+    .finish-btn { border: none; background: var(--pink-dark); color: #fff; font-size: 15px; font-weight: 700; padding: 13px 26px; border-radius: 14px; cursor: pointer; transition: all 0.2s; box-shadow: 0 6px 16px rgba(201, 86, 121, 0.25); }
+    .finish-btn:hover { background: #b44668; transform: translateY(-1px); }
+    .hidden { display: none !important; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-header">
+      <div>
+        <div class="brand-title">🌸 N2読解問題55+ — 問題IV 主張理解・長文 (Trường văn)</div>
+        <div class="brand-sub">Bài 5–8 (Hoàn tất phần Trường văn) • 12 câu hỏi trắc nghiệm</div>
+      </div>
+      <div class="toolbar">
+        <button class="tool-btn" onclick="changeFont(-1)" title="Giảm cỡ chữ">A-</button>
+        <button class="tool-btn" onclick="changeFont(1)" title="Tăng cỡ chữ">A+</button>
+        <button class="tool-btn" onclick="resetCurrent()">Làm lại ↻</button>
+      </div>
+    </div>
+
+    <div class="nav-tabs" id="navTabs"></div>
+    <div id="lessonContent"></div>
+
+    <div id="finishScreen" class="finish-screen">
+      <div class="finish-icon">🎉🌸🏆🌸🎉</div>
+      <div class="finish-title">Chúc mừng bạn đã hoàn thành!</div>
+      <div class="finish-score" id="finalScoreText">Kết quả: 0 / 12 câu đúng</div>
+      <p class="finish-msg">
+        Bạn đã hoàn thành <strong>問題IV — Bài 5–8</strong> và khép lại trọn vẹn 8 bài phần <strong>Trường văn (主張理解・長文)</strong> của sách <em>N2読解問題55+</em>!<br />
+        Tiếp tục sang phần cuối cùng: <strong>問題V — Tìm kiếm thông tin (情報検索)</strong> nhé! 🌸
+      </p>
+      <button class="finish-btn" onclick="restartAll()">Luyện tập lại từ đầu ↻</button>
+    </div>
+
+    <div class="footer-nav">
+      <button class="nav-step-btn" id="prevBtn" onclick="goStep(-1)">← Bài trước</button>
+      <button class="nav-step-btn" id="nextBtn" onclick="goStep(1)">Bài tiếp theo →</button>
+    </div>
+  </div>
+
+  <script>
+    const data = [
+  {
+    "id": 5,
+    "title": "問題IV-5 (Bài 5)",
+    "source": "Dokkai Mondai 55+ N2 — 問題IV (trang 72–73)",
+    "docType": "主張理解・長文 (Trường văn)",
+    "intro": "次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
+    "intro_vi": "Hãy đọc bài văn dưới đây rồi chọn đáp án đúng nhất trong 1, 2, 3, 4.",
+    "paragraphs": [
+      {
+        "jp": "（注1）震災前のデータでは海外旅行をした日本人は年間で約1600万人、一方日本へ来た人は約861万人、1位韓国、2位台湾、3位中国などアジアからの観光客が70%以上を占めていた。世界で観光収入が多いのは1位アメリカ1101億ドル、2位スペイン616億ドル、3位フランス556億ドル、4位イタリア457億ドルなどで先進国が多い。アジアでは中国が5位に入り408億ドルをかせいだ。日本はやっと28位108億ドルを得ていたに過ぎないが、震災後は放射能の影響で激減している。政府は2003年に「ビジット・ジャパン」と名付けた観光キャンペーンを始めた。2010年までに年間1000万人という目標を立てたが達成できなかったし達成は当分不可能であろう。震災前は円高やビザの問題、それに観光客に対する気配りが不足していた。日本では英語の案内さえあまりないし韓国人観光客が多いならもっとハングルの表示をするべきだった。今後は日本が細長い国で放射能の影響を受けていないすばらしい観光地が残っているとアピールしなければならない。",
+        "vi": "Theo số liệu trước thảm họa động đất (chú 1), số người Nhật đi du lịch nước ngoài khoảng 16 triệu người/năm, trong khi số người đến Nhật khoảng 8,61 triệu người; khách từ châu Á như Hàn Quốc (hạng 1), Đài Loan (hạng 2), Trung Quốc (hạng 3) chiếm hơn 70%. Các nước có doanh thu du lịch cao trên thế giới đa phần là nước phát triển như Mỹ (hạng 1: 110,1 tỷ USD), Tây Ban Nha (hạng 2: 61,6 tỷ USD), Pháp (hạng 3: 55,6 tỷ USD), Ý (hạng 4: 45,7 tỷ USD)... Ở châu Á, Trung Quốc đứng thứ 5 với 40,8 tỷ USD. Nhật Bản chỉ miễn cưỡng đứng thứ 28 với 10,8 tỷ USD, nhưng sau thảm họa lại sụt giảm mạnh do ảnh hưởng phóng xạ. Năm 2003 chính phủ phát động chiến dịch du lịch mang tên 'Visit Japan', đặt mục tiêu 10 triệu lượt/năm trước năm 2010 nhưng không đạt được và trước mắt việc đạt được chắc cũng không thể. Trước thảm họa, vấn đề đồng yên tăng giá, visa và sự thiếu chu đáo với du khách còn nhiều hạn chế. Ở Nhật ngay cả hướng dẫn tiếng Anh cũng ít, và nếu khách Hàn Quốc đông thì đáng lẽ nên tăng thêm biển chỉ dẫn tiếng Hàn. Thời gian tới cần quảng bá rằng Nhật Bản là đất nước dài hẹp và vẫn còn rất nhiều điểm du lịch tuyệt vời không chịu ảnh hưởng phóng xạ."
+      },
+      {
+        "jp": "観光客が少ないと言っても北海道のニセコはオーストラリア人スキー客で大変にぎわっていたし、秋田は韓国ドラマのおかげで韓国人観光客でいっぱいだった。これは民間あるいは地方の観光課などの努力の結果だ。工夫次第で観光客を増やすことができていたということだ。幸い北海道や秋田は放射能の影響がないから一時的に観光客が減ることがあっても持ち直すだろう。",
+        "vi": "Dù nói ít khách du lịch, nhưng Niseko ở Hokkaido từng rất nhộn nhịp khách trượt tuyết người Úc, còn Akita nhờ phim truyền hình Hàn Quốc mà đông kín khách Hàn. Đây là kết quả nỗ lực của tư nhân hoặc phòng du lịch địa phương. Tức là tùy vào cách sáng tạo mà có thể tăng lượng du khách. May mắn là Hokkaido và Akita không bị ảnh hưởng phóng xạ nên dù tạm thời khách có giảm cũng sẽ sớm phục hồi."
+      },
+      {
+        "jp": "世界では違う面から観光を考える動きもある。医療観光に力を入れているのは韓国やシンガポールだ。日本も医療技術では負けていないし、MRIなどの高度の装置の普及率も高い。しかしつい最近まで治療を受けたい外国人がビザをもらえずあきらめたということもあった。一方、韓国は外国人の患者を受け入れるために医療法まで改正した。韓国は（注2）美容整形が有名だがさらに他の分野の患者を増やすことで観光業全体への効果を期待しているようだ。現在海外で安い費用で高度な治療が受けられる国として人気が高いのは韓国、シンガポール、タイ、インドなどだ。特にタイは2005年には120万人もの医療観光客を招いている。放射能の影響を除いても日本がこれらの国に追いつくには時間がかかりそうだ。",
+        "vi": "Trên thế giới còn có xu hướng nhìn nhận du lịch từ khía cạnh khác. Hàn Quốc và Singapore đang đẩy mạnh du lịch y tế. Nhật Bản cũng không thua kém về công nghệ y tế, tỷ lệ phổ cập các thiết bị hiện đại như MRI cũng cao. Thế nhưng mãi đến gần đây vẫn có chuyện người nước ngoài muốn sang chữa bệnh không xin được visa nên phải bỏ cuộc. Trong khi đó, Hàn Quốc thậm chí còn sửa đổi cả luật y tế để tiếp nhận bệnh nhân nước ngoài. Hàn Quốc nổi tiếng về phẫu thuật thẩm mỹ (chú 2), nhưng có vẻ họ đang kỳ vọng thu hút thêm bệnh nhân ở các lĩnh vực khác để thúc đẩy toàn ngành du lịch. Hiện nay các nước nổi tiếng về chi phí rẻ và điều trị tiên tiến là Hàn Quốc, Singapore, Thái Lan, Ấn Độ... Đặc biệt năm 2005 Thái Lan đã đón tới 1,2 triệu khách du lịch y tế. Dù gạt bỏ ảnh hưởng phóng xạ đi chăng nữa, Nhật Bản cũng sẽ mất nhiều thời gian mới đuổi kịp các nước này."
+      },
+      {
+        "jp": "日本の観光の現状を考えるといい物をたくさん持ちながら生かし切れていないと言える。日本の観光業を活性化するために国には民間や地方のアイディアがうまく事業化できるようにビザの発給などの面でも支えてもらいたい。さらに原子力発電所の問題を早期に解決するとともに放射能の影響がない地域の情報を世界に発信しなければならない。それが政府の重要な役割である。",
+        "vi": "Nhìn vào thực trạng du lịch Nhật Bản có thể nói rằng dù sở hữu rất nhiều thứ tốt nhưng lại chưa tận dụng hết được. Để kích hoạt ngành du lịch, nhà nước cần hỗ trợ về mặt cấp visa... để các ý tưởng của tư nhân và địa phương có thể thương mại hóa hiệu quả. Hơn nữa, cần sớm giải quyết vấn đề nhà máy điện hạt nhân đồng thời phát đi thông tin về những khu vực không bị ảnh hưởng phóng xạ ra thế giới. Đó chính là vai trò quan trọng của chính phủ."
+      }
+    ],
+    "notes": [
+      "（注1）震災（しんさい）：地震による災害。この文では2011年の東日本大震災を指す (thảm họa động đất Đông Nhật Bản 2011)",
+      "（注2）美容整形（びようせいけい）：美容を目的とした手術 (phẫu thuật thẩm mỹ)"
+    ],
+    "questions": [
+      {
+        "q": "問1 震災前の日本の観光の現状を述べているのはどれか。",
+        "q_vi": "Câu 1: Câu nào nêu đúng thực trạng du lịch Nhật Bản trước thảm họa?",
+        "options": [
+          "政府は目標数を立てたが達成できなかった。",
+          "外国語の案内表示が少ないことが一番の問題だった。",
+          "国の政策がうまくいっている地方は観光客が増えていた。",
+          "アジア以外の観光客はほとんどいなかった。"
+        ],
+        "correctIndex": 0,
+        "explanation": "<strong>Đáp án 1 đúng:</strong> Đoạn 1 ghi rõ: <strong>「2010年までに年間1000万人という目標を立てたが達成できなかった」</strong> (chính phủ đặt mục tiêu 10 triệu lượt nhưng không đạt được)."
+      },
+      {
+        "q": "問2 医療観光について述べているのはどれか。",
+        "q_vi": "Câu 2: Câu nào nêu đúng về du lịch y tế?",
+        "options": [
+          "技術が優れている国ほど多くの観光客が集まっている。",
+          "医療費用が安い国ほど観光客が多い。",
+          "日本は医療観光では他のアジアの国より遅れている。",
+          "韓国は得意な美容整形の分野でさらに観光客を呼ぶつもりだ。"
+        ],
+        "correctIndex": 2,
+        "explanation": "<strong>Đáp án 3 đúng:</strong> Đoạn 3 so sánh Nhật với Hàn Quốc, Singapore, Thái Lan, Ấn Độ và kết luận: <strong>「放射能の影響を除いても日本がこれらの国に追いつくには時間がかかりそうだ。」</strong> (Nhật Bản đang đi sau các nước châu Á khác về du lịch y tế)."
+      },
+      {
+        "q": "問3 著者の考えでないのはどれか。",
+        "q_vi": "Câu 3: Điều nào KHÔNG phải là suy nghĩ của tác giả?",
+        "options": [
+          "日本は医療観光で韓国などに追いつくのには時間がかかる。",
+          "地方でも観光課や民間の努力で観光客を増やすことができる。",
+          "観光客の増加には国でなければ解決できない問題がある。",
+          "これからは医療観光が一番将来性がある。"
+        ],
+        "correctIndex": 3,
+        "explanation": "<strong>Đáp án 4 đúng:</strong> Tác giả chỉ nhắc đến du lịch y tế như một xu hướng mới của thế giới, chứ <strong>không hề khẳng định</strong> 'từ nay về sau du lịch y tế có triển vọng nhất' (一番将来性がある)."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "激減する",
+        "hira": "げきげんする",
+        "hv": "KÍCH GIẢM",
+        "meaning": "giảm mạnh, tụt dốc"
+      },
+      {
+        "word": "気配り",
+        "hira": "きくばり",
+        "hv": "KHÍ PHỐI",
+        "meaning": "sự chu đáo, quan tâm tỉ mỉ"
+      },
+      {
+        "word": "持ち直す",
+        "hira": "もちなおす",
+        "hv": "TRÌ TRỰC",
+        "meaning": "phục hồi, khởi sắc lại"
+      },
+      {
+        "word": "医療観光",
+        "hira": "いりょうかんこう",
+        "hv": "Y LIỆU QUAN QUANG",
+        "meaning": "du lịch y tế"
+      },
+      {
+        "word": "生かし切る",
+        "hira": "いかしきる",
+        "hv": "SINH THIẾT",
+        "meaning": "tận dụng triệt để"
+      },
+      {
+        "word": "活性化する",
+        "hira": "かっせいかする",
+        "hv": "HOẠT TÍNH HÓA",
+        "meaning": "kích hoạt, làm sôi động"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "title": "問題IV-6 (Bài 6)",
+    "source": "Dokkai Mondai 55+ N2 — 問題IV (trang 74–75)",
+    "docType": "主張理解・長文 (Trường văn)",
+    "intro": "次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
+    "intro_vi": "Hãy đọc bài văn dưới đây rồi chọn đáp án đúng nhất trong 1, 2, 3, 4.",
+    "paragraphs": [
+      {
+        "jp": "製品の<u>①世界標準規格</u>は大変重要だ。規格外の製品は自分の国で売る分には何の問題もないが、輸出することができないからだ。紙さえ規格がある。日本では紙は「B版」がよく使われているが世界的に使われているのは「A版」で元々はドイツの規格だった。小さい部品にも世界標準があるので、日本の製品がほしくても買えないことがあるそうだ。優れていても値段が安くても規格外の製品は売ることができない。だからどこの国も自分の国の製品を標準にしたい。もし規格外になったら会社にとっても国にとっても大損害だからだ。",
+        "vi": "① Tiêu chuẩn quốc tế của sản phẩm vô cùng quan trọng. Sản phẩm ngoài tiêu chuẩn bán trong nước mình thì chẳng sao, nhưng không thể xuất khẩu được. Ngay cả giấy cũng có tiêu chuẩn: ở Nhật hay dùng khổ 'B', nhưng trên thế giới dùng khổ 'A' (vốn là tiêu chuẩn của Đức). Ngay cả linh kiện nhỏ cũng có chuẩn quốc tế, nên có khi người ta muốn mua sản phẩm Nhật mà cũng không mua được. Dù có ưu việt hay giá rẻ đến đâu, sản phẩm không đạt chuẩn vẫn không thể bán. Vì thế nước nào cũng muốn biến sản phẩm của mình thành tiêu chuẩn. Bởi nếu bị loại khỏi chuẩn sẽ là thiệt hại lớn cho cả công ty lẫn quốc gia."
+      },
+      {
+        "jp": "一昔前まではこんな制度がなかったので、いい製品を作りさえすればよかった。よく売れれば自然にその規格の製品が広まっていった。だから世界中でビデオやDVDなどの規格争いが起こった。",
+        "vi": "Trước đây không có chế độ này, chỉ cần làm ra sản phẩm tốt là được. Hễ bán chạy thì tự nhiên tiêu chuẩn của sản phẩm đó sẽ lan rộng. Vì thế khắp thế giới từng xảy ra các cuộc chiến tiêu chuẩn như băng video hay đĩa DVD."
+      },
+      {
+        "jp": "しかし世界標準規格ではいい製品あるいはよく売れる製品が世界標準になるとは限らない。世界標準は1国1票で決められる。一見平等のように見えるが、かなり政治の力が働く。元々世界標準はヨーロッパを中心に進められてきた。ヨーロッパは地理的に近いので製品の規格が違うと大変不便だ。その解消のために標準規格を導入した。それで現在でもヨーロッパ主導で世界標準規格が決まることが多い。",
+        "vi": "Tuy nhiên với tiêu chuẩn quốc tế hiện nay, không phải cứ sản phẩm tốt hay bán chạy là sẽ thành chuẩn thế giới. Chuẩn quốc tế được quyết định theo nguyên tắc 1 nước 1 phiếu. Thoạt nhìn có vẻ bình đẳng nhưng thực ra yếu tố chính trị chi phối rất mạnh. Vốn dĩ chuẩn quốc tế được thúc đẩy xoay quanh châu Âu. Châu Âu gần nhau về địa lý nên nếu tiêu chuẩn khác nhau sẽ rất bất tiện; để giải quyết điều đó họ đã đưa ra tiêu chuẩn chung. Vì thế đến nay nhiều chuẩn quốc tế vẫn do châu Âu dẫn dắt quyết định."
+      },
+      {
+        "jp": "日本は高い技術力を持っているが、世界標準規格を取るという点では遅れている。特に中小企業はその存在すら知らずに海外市場の多くを失った。国際標準規格の製品を作ることだけでは失った市場は取り戻せない。どう取り組むかが重要だ。ある中小企業のスイッチが国際標準規格に選ばれた。それは手で押すとスイッチが入り、離すと切れる、さらに強く握った場合にまた切れる。人間が危険を感じると反射的に強く握ってしまうという自然な行動から生まれたすぐれたものだ。この会社のように進んで規格を提案して採用されるように努力することが大切だ。",
+        "vi": "Nhật Bản có năng lực kỹ thuật cao nhưng lại đi chậm trong việc giành tiêu chuẩn quốc tế. Đặc biệt các doanh nghiệp vừa và nhỏ thậm chí còn không biết đến sự tồn tại của nó nên đã đánh mất nhiều thị trường nước ngoài. Chỉ làm ra sản phẩm theo chuẩn quốc tế thôi thì chưa thể lấy lại thị trường đã mất; cách tiếp cận mới là quan trọng. Công tắc của một doanh nghiệp vừa và nhỏ đã được chọn làm chuẩn quốc tế: bấm bằng tay thì bật, thả ra thì tắt, và nếu nắm chặt mạnh hơn nữa cũng sẽ tự tắt — sản phẩm ưu việt này ra đời từ phản xạ tự nhiên của con người khi gặp nguy hiểm là nắm chặt tay lại. Điều quan trọng là phải chủ động đề xuất tiêu chuẩn và nỗ lực để được thông qua như công ty này."
+      },
+      {
+        "jp": "また世界標準を取るときに協力してもらえる国をたくさん作る必要もある。例えば中国だ。中国では製品によっては独自の規格の製品が作られ、大売れだそうだ。高い特許料を払いたくないので他の技術を使って製品を作る。こんなことができるのも13億もの人口を持っているからだ。中国市場は大変大きいのでどこの国も無視できない。現在では標準規格採用時に中国の意向が影響することがある。次に力を持つのはインドかもしれない。では政治的な面で日本はどうしたらいいか。技術の優良さだけを主張しても駄目だ。世界標準を主張するとき、多くの国にとって得になるような提案をしていく必要があるのではないだろうか。",
+        "vi": "Ngoài ra cũng cần tạo dựng nhiều quốc gia đồng minh ủng hộ khi giành tiêu chuẩn quốc tế, ví dụ như Trung Quốc. Ở Trung Quốc tùy sản phẩm mà người ta tạo ra chuẩn riêng và bán cực chạy vì không muốn trả phí bản quyền cao. Họ làm được vậy là nhờ dân số tới 1,3 tỷ người — thị trường quá lớn không nước nào dám ngó lơ. Hiện nay ý kiến của Trung Quốc có thể ảnh hưởng đến việc thông qua chuẩn quốc tế; tiếp theo có thể là Ấn Độ. Vậy về mặt chính trị Nhật Bản phải làm gì? Chỉ nhấn mạnh mỗi công nghệ vượt trội thôi là không đủ. Khi đề xuất chuẩn thế giới, chẳng phải cần đưa ra những đề xuất có lợi cho nhiều quốc gia khác hay sao?"
+      }
+    ],
+    "notes": [],
+    "questions": [
+      {
+        "q": "問1 ①世界標準規格というのは何か。",
+        "q_vi": "Câu 1: ① 'Tiêu chuẩn quốc tế' là gì?",
+        "options": [
+          "それに合っていない製品は作れない。",
+          "その規格外の品物は売ることができない。",
+          "それに合わない製品は海外に売れない。",
+          "それに合わない製品は使用できない。"
+        ],
+        "correctIndex": 2,
+        "explanation": "<strong>Đáp án 3 đúng:</strong> Đoạn 1 ghi rõ: <strong>「規格外の製品は自分の国で売る分には何の問題もないが、輸出することができないからだ。」</strong> (bán trong nước thì không sao, nhưng không thể bán ra nước ngoài / xuất khẩu)."
+      },
+      {
+        "q": "問2 世界標準規格がないときはどうだったか。",
+        "q_vi": "Câu 2: Khi chưa có tiêu chuẩn quốc tế thì như thế nào?",
+        "options": [
+          "世界標準は技術的に一番の製品が選ばれていた。",
+          "会議で決めなくても市場が自然に決めてくれていた。",
+          "全ての国でその国の規格を決めていた。",
+          "ヨーロッパの規格が世界標準のように採用されていた。"
+        ],
+        "correctIndex": 1,
+        "explanation": "<strong>Đáp án 2 đúng:</strong> Đoạn 2 viết rõ: <strong>「いい製品を作りさえすればよかった。よく売れれば自然にその規格の製品が広まっていった。」</strong> (không cần họp bỏ phiếu, thị trường tự nhiên quyết định)."
+      },
+      {
+        "q": "問3 著者は日本はどうすればいいと言っているか。",
+        "q_vi": "Câu 3: Tác giả nói Nhật Bản nên làm thế nào?",
+        "options": [
+          "積極的に世界標準規格に採用されるように提案していくべきだ。",
+          "世界標準規格に選ばれた製品だけを製作していくべきだ。",
+          "世界標準規格でない製品の製造は止めたほうがいい。",
+          "世界標準規格の改正を要求していくことが必要だ。"
+        ],
+        "correctIndex": 0,
+        "explanation": "<strong>Đáp án 1 đúng:</strong> Cả đoạn 4 và đoạn 5 đều nhấn mạnh: Nhật cần <strong>chủ động đề xuất</strong> các tiêu chuẩn có lợi cho nhiều quốc gia để được thông qua làm chuẩn quốc tế (進んで規格を提案して採用されるように努力することが大切だ)."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "世界標準規格",
+        "hira": "せかいひょうじゅんきかく",
+        "hv": "THẾ GIỚI TIÊU CHUẨN QUY CÁCH",
+        "meaning": "tiêu chuẩn quốc tế"
+      },
+      {
+        "word": "規格外",
+        "hira": "きかくがい",
+        "hv": "QUY CÁCH NGOẠI",
+        "meaning": "ngoài tiêu chuẩn"
+      },
+      {
+        "word": "大損害",
+        "hira": "だいそんがい",
+        "hv": "ĐẠI TỔN HẠI",
+        "meaning": "thiệt hại lớn"
+      },
+      {
+        "word": "主導",
+        "hira": "しゅどう",
+        "hv": "CHỦ ĐẠO",
+        "meaning": "dẫn dắt, chủ đạo"
+      },
+      {
+        "word": "反射的に",
+        "hira": "はんしゃてきに",
+        "hv": "PHẢN XẠ ĐÍCH",
+        "meaning": "một cách phản xạ"
+      },
+      {
+        "word": "特許料",
+        "hira": "とっきょりょう",
+        "hv": "ĐẶC HỨA LIỆU",
+        "meaning": "phí bản quyền sáng chế"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "問題IV-7 (Bài 7)",
+    "source": "Dokkai Mondai 55+ N2 — 問題IV (trang 76–77)",
+    "docType": "主張理解・長文 (Trường văn)",
+    "intro": "次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
+    "intro_vi": "Hãy đọc bài văn dưới đây rồi chọn đáp án đúng nhất trong 1, 2, 3, 4.",
+    "paragraphs": [
+      {
+        "jp": "2009年は新聞が存続の危機に立った年として歴史に残るだろう。日本で毎日新聞・産経新聞が経営悪化となり、さらに世界で2番目に大きい朝日新聞社が中間決算でばくだいな赤字を発表した。原因は若者を中心とした新聞離れが進んだことと、それにより広告収入が減ったためだ。これは全ての新聞社に当てはまる。",
+        "vi": "Năm 2009 sẽ đi vào lịch sử là năm báo giấy đứng trước nguy cơ tồn vong. Tại Nhật, báo Mainichi và Sankei suy giảm kinh doanh, thậm chí tờ Asahi — lớn thứ 2 thế giới — cũng công bố khoản lỗ khổng lồ trong báo cáo giữa kỳ. Nguyên nhân là do giới trẻ ngày càng rời bỏ báo giấy, kéo theo doanh thu quảng cáo sụt giảm. Điều này đúng với mọi tòa soạn."
+      },
+      {
+        "jp": "世界的にも情報源を得る手段としての新聞の地位は低くなっている。2005年の統計によると日本では情報を得る手段として新聞が89%、インターネットが44%だったが、韓国では当時既に新聞75.4%、インターネット65%とかなりインターネットが新聞に迫ってきていた。更にアメリカでは新聞とインターネットがそれぞれ約65.2%と65.3%で、インターネットが少し上回っていた。現在では更にインターネットの利用が増えて、それに伴い新聞が減ってきている。",
+        "vi": "Trên toàn cầu, vị thế của báo giấy như một công cụ tiếp cận thông tin cũng đang đi xuống. Theo thống kê năm 2005, ở Nhật báo giấy chiếm 89% và Internet 44%; nhưng ở Hàn Quốc lúc đó báo giấy 75,4% còn Internet đã bám sát 65%. Thậm chí ở Mỹ, báo giấy và Internet lần lượt là 65,2% và 65,3%, Internet đã nhỉnh hơn. Hiện nay việc dùng Internet còn tăng mạnh hơn nữa, kéo theo báo giấy sụt giảm."
+      },
+      {
+        "jp": "アメリカでは有名新聞社までが次々につぶれた。日本より広告収入に頼る率が高いからだ。（注1）ピューリッツァー賞を何度も受賞した優良新聞社もなくなった。リストラも進んでいる。ニューヨーク・タイムズ紙は不況に伴う広告収入減少により大幅な人員削減と賃金カットを実施した。その結果1992年に6万人いた記者が、今では約4万人にまで減っているそうだ。",
+        "vi": "Ở Mỹ ngay cả các tòa soạn danh tiếng cũng lần lượt phá sản vì tỷ lệ phụ thuộc vào doanh thu quảng cáo cao hơn Nhật. Cả những tờ báo uy tín từng nhiều lần đoạt giải Pulitzer (chú 1) cũng biến mất. Việc cắt giảm nhân sự cũng diễn ra mạnh. Tờ New York Times do doanh thu quảng cáo giảm trong suy thoái đã phải cắt giảm nhân sự và lương bổng đáng kể; kết quả là từ 60.000 nhà báo năm 1992, nay nghe nói chỉ còn khoảng 40.000 người."
+      },
+      {
+        "jp": "この危機を乗り越えるために新聞社はインターネット上のニュースを有料にする方針を次々に発表している。また職を失った新聞記者達がNPOを作ってニュースを（注2）配信するという「新ジャーナリズム」と呼ばれる動きも出てきた。ニュースを売って収入を得るほか、不足分は寄付に頼っている。アメリカはボランティアや寄付が盛んな国だ。NPOもそうした人々に支えられている。",
+        "vi": "Để vượt qua khủng hoảng này, các tòa soạn lần lượt công bố chủ trương thu phí tin tức trên mạng. Ngoài ra còn xuất hiện phong trào mang tên 'báo chí mới' (new journalism), trong đó các nhà báo mất việc lập ra tổ chức phi lợi nhuận (NPO) để phát tin (chú 2). Ngoài việc bán tin tức kiếm thu nhập, phần thiếu hụt họ dựa vào quyên góp. Mỹ là nước có văn hóa tình nguyện và từ thiện rất phát triển, nên các NPO cũng được người dân nâng đỡ."
+      },
+      {
+        "jp": "現在インターネット上に溢れているニュースも、元は新聞記者や放送記者たちが時間をかけて取材した物がほとんどだ。だから新聞が衰えれば私たちは社会のことを知る方法がなくなってしまうだろう。私たちが現在読んだり聞いたりしているニュースもその報道機関が直接取材した物ばかりではない。足りないニュースは他の報道機関から買っている。少数のニュース源しかなければ真実を知るのが難しくなる。これは恐ろしいことだ。ニュースを得るために誰がお金を払うのか。ニュースの受け取り手か、広告主かそれともアメリカのように寄付か。何にせよこのまま新聞が衰退すれば報道の危機は新聞だけに留まらない。今こそ社会の指標である新聞を支えるシステムを創らなければならない時期なのではないだろうか。",
+        "vi": "Hầu hết tin tức tràn ngập trên mạng hiện nay vốn dĩ đều do các phóng viên báo chí và truyền hình tốn thời gian tác nghiệp mà có. Vì thế nếu báo giấy suy yếu, chúng ta sẽ mất đi cách thức biết về xã hội. Tin tức ta đọc hay nghe hiện nay không phải toàn bộ đều do cơ quan báo chí đó trực tiếp tác nghiệp; phần thiếu họ mua lại từ các cơ quan khác. Nếu chỉ còn ít nguồn tin thì sẽ rất khó biết được sự thật — đó là điều đáng sợ. Ai sẽ trả tiền để có được tin tức? Người đọc, nhà quảng cáo, hay quyên góp như ở Mỹ? Dù thế nào đi nữa, nếu báo giấy cứ suy tàn thế này thì khủng hoảng truyền thông sẽ không chỉ dừng lại ở báo giấy. Chẳng phải ngay lúc này đã đến thời điểm phải xây dựng một hệ thống nâng đỡ báo chí — kim chỉ nam của xã hội — hay sao?"
+      }
+    ],
+    "notes": [
+      "（注1）ピューリッツァー賞：アメリカで最も権威がある優れた報道などに対して与えられる賞 (Giải Pulitzer)",
+      "（注2）配信する：ニュース・記事・番組などを配る (phân phối, phát tin)"
+    ],
+    "questions": [
+      {
+        "q": "問1 日本の新聞の状況について述べているのはどれか。",
+        "q_vi": "Câu 1: Câu nào nêu đúng tình hình báo chí Nhật Bản?",
+        "options": [
+          "日本では新聞を読まなくなったのは若者だけだ。",
+          "広告収入が減ったことが発行部数減少の一番の理由だ。",
+          "ばくだいな赤字を出した新聞社もある。",
+          "全ての新聞社が赤字になった。"
+        ],
+        "correctIndex": 2,
+        "explanation": "<strong>Đáp án 3 đúng:</strong> Đoạn 1 ghi rõ: <strong>「世界で2番目に大きい朝日新聞社が中間決算でばくだいな赤字を発表した。」</strong> (có tòa soạn báo bị lỗ khổng lồ)."
+      },
+      {
+        "q": "問2 新ジャーナリズムとは何か。",
+        "q_vi": "Câu 2: 'Báo chí mới (新ジャーナリズム)' là gì?",
+        "options": [
+          "無料でニュースを配信すること",
+          "記者がNPOを作ってニュースを配信すること",
+          "インターネットのニュースを有料にすること",
+          "リストラをすること"
+        ],
+        "correctIndex": 1,
+        "explanation": "<strong>Đáp án 2 đúng:</strong> Đoạn 4 định nghĩa rõ: <strong>「職を失った新聞記者達がNPOを作ってニュースを配信するという『新ジャーナリズム』と呼ばれる動き」</strong>."
+      },
+      {
+        "q": "問3 著者は新聞が衰退するとどうなると言っているか。",
+        "q_vi": "Câu 3: Tác giả nói nếu báo giấy suy tàn thì sẽ ra sao?",
+        "options": [
+          "寄付した人だけがニュースを手に入れることができる。",
+          "ニュースが全く手に入れられなくなる。",
+          "インターネットでニュースを知るようになる。",
+          "新聞だけでなく他の報道機関も衰退する。"
+        ],
+        "correctIndex": 3,
+        "explanation": "<strong>Đáp án 4 đúng:</strong> Đoạn cuối khẳng định: <strong>「このまま新聞が衰退すれば報道の危機は新聞だけに留まらない。」</strong> (khủng hoảng sẽ không chỉ dừng lại ở báo giấy mà lan sang cả các cơ quan truyền thông khác)."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "存続の危機",
+        "hira": "そんぞくのきき",
+        "hv": "TỒN TỤC NGUY CƠ",
+        "meaning": "nguy cơ tồn vong"
+      },
+      {
+        "word": "中間決算",
+        "hira": "ちゅうかんけっさん",
+        "hv": "TRUNG GIAN QUYẾT TOÁN",
+        "meaning": "báo cáo tài chính giữa kỳ"
+      },
+      {
+        "word": "人員削減",
+        "hira": "じんいんさくげん",
+        "hv": "NHÂN VIÊN TƯỚC GIẢM",
+        "meaning": "cắt giảm nhân sự"
+      },
+      {
+        "word": "賃金カット",
+        "hira": "ちんぎんカット",
+        "hv": "NHẪM KIM",
+        "meaning": "cắt giảm lương"
+      },
+      {
+        "word": "取材する",
+        "hira": "しゅざいする",
+        "hv": "THỦ TÀI",
+        "meaning": "tác nghiệp, thu thập tư liệu tin tức"
+      },
+      {
+        "word": "指標",
+        "hira": "しひょう",
+        "hv": "CHỈ TIÊU",
+        "meaning": "kim chỉ nam, chỉ số"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "title": "問題IV-8 (Bài 8)",
+    "source": "Dokkai Mondai 55+ N2 — 問題IV (trang 78–79)",
+    "docType": "主張理解・長文 (Trường văn)",
+    "intro": "次の文章を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。",
+    "intro_vi": "Hãy đọc bài văn dưới đây rồi chọn đáp án đúng nhất trong 1, 2, 3, 4.",
+    "paragraphs": [
+      {
+        "jp": "豊富な水に恵まれている日本で生活していると21世紀は石油ではなく水戦争が起こるなどと言われてもぴんと来ないだろう。地球には約14億立方キロメートルの水があるが、その約98%が海水なので実際に利用できるのは氷河や土の中の水を除くとわずか1%にしかならない。現在多くの国が水不足で困っている。世界の人口は約68億人、2025年には80億にもなるそうだ。対策を立てなければそれらの国だけでなくアメリカを始めヨーロッパ・アジア各地にまで水不足が広まるだろう。飲み水だけではない。水は作物を作るのにも必要なので食糧危機も起きる恐れがある。",
+        "vi": "Sống ở Nhật Bản vốn dồi dào nguồn nước, hẳn nghe nói thế kỷ 21 sẽ xảy ra chiến tranh nguồn nước chứ không phải dầu mỏ thì bạn khó mà hình dung nổi. Trái Đất có khoảng 1,4 tỷ km³ nước, nhưng khoảng 98% là nước biển; trừ băng hà và nước trong lòng đất ra thì lượng thực tế dùng được chỉ chiếm 1%. Hiện nay nhiều nước đang khốn khổ vì thiếu nước. Dân số thế giới khoảng 6,8 tỷ người và nghe nói đến năm 2025 sẽ lên tới 8 tỷ. Nếu không có biện pháp đối phó, tình trạng thiếu nước sẽ lan rộng không chỉ ở các nước đó mà còn sang Mỹ, châu Âu và khắp châu Á. Không chỉ nước uống, nước còn cần để trồng trọt nên có nguy cơ xảy ra cả khủng hoảng lương thực."
+      },
+      {
+        "jp": "シンガポールは最も水対策に力を入れている国である。以前は国内で使用する水の50%以上をマレーシアから買っていた。しかし以前の100倍の水料金の値上げを要求されたのをきっかけに自国で水を確保することにした。現在水の再利用、海水の淡水化、雨水の回収などを含む様々な計画を立ち上げて、世界中の企業や研究所を招いて事業を始めている。将来90%の水を自国で供給できるようにするとともに、得た技術を世界に売り出して水ビジネスで莫大な利益を得ようと計画している。",
+        "vi": "Singapore là quốc gia dồn sức nhiều nhất cho đối sách nguồn nước. Trước đây họ mua hơn 50% lượng nước dùng trong nước từ Malaysia. Nhưng từ sau khi bị yêu cầu tăng giá nước gấp 100 lần, họ quyết định tự đảm bảo nguồn nước. Hiện tại họ triển khai nhiều kế hoạch gồm tái sử dụng nước, khử mặn nước biển, thu gom nước mưa... và mời doanh nghiệp, viện nghiên cứu khắp thế giới vào tham gia. Họ lên kế hoạch trong tương lai tự cung cấp 90% lượng nước, đồng thời bán công nghệ thu được ra thế giới để kiếm lợi nhuận khổng lồ từ kinh doanh nước."
+      },
+      {
+        "jp": "水ビジネスは飲料水のペットボトルから家庭用浄水器、水道や下水道の設備、海水の淡水化装置など色々あって、市場は何十兆円にもなる。現在巨大メジャーのヴェオリア（フランス）、スエズ（フランス）、テムズウォーター（イギリス）が50か国以上で事業を展開していて市場の70〜80%を握っているそうだ。メジャーは施設の建設から、水の給水、料金の徴収、排水の処理などの管理・運営の全てを行っている。",
+        "vi": "Kinh doanh nước rất đa dạng từ nước đóng chai, máy lọc nước gia đình, hệ thống cấp thoát nước đến thiết bị khử mặn nước biển, quy mô thị trường lên tới hàng chục nghìn tỷ yên. Hiện nay các ông lớn khổng lồ (major) là Veolia (Pháp), Suez (Pháp), Thames Water (Anh) đang triển khai kinh doanh tại hơn 50 quốc gia và nắm giữ 70~80% thị phần. Các tập đoàn này thực hiện trọn gói từ xây dựng cơ sở, cấp nước, thu phí đến xử lý nước thải."
+      },
+      {
+        "jp": "日本は水を浄化する時に使う膜やポンプなどの技術では一流だが、それだけでは水ビジネス全体の1%にもならない。ビジネスとしてはメジャーのように水の製造から販売までを含めた事業を売り込む必要がある。巨大メジャーには歴史があるが日本では水事業は公共団体がするべきだという考えがあって、ヨーロッパのようにビジネス化されなかった。2002年にやっと民間に開放されたのだから、施設の管理・維持の経験が不足している。これが技術がありながら日本がメジャーに遅れを取っている理由だ。日本の商社が関係した中東産油国での海水淡水化事業も、ほとんどが水メジャーとの共同プロジェクトである。ついにヴェオリアが日本の浄水場の運営や下水処理場の管理を始めたことも不思議ではない。日本の水ビジネスの遅れを取り戻すためにはかなりの努力が必要である。",
+        "vi": "Nhật Bản sở hữu công nghệ hàng đầu về màng lọc hay máy bơm dùng trong lọc nước, nhưng chỉ riêng mảng đó không chiếm nổi 1% tổng giá trị kinh doanh nước. Về mặt kinh doanh, cần chào bán trọn gói từ sản xuất đến phân phối giống như các ông lớn. Các tập đoàn lớn có lịch sử lâu đời, còn ở Nhật trước nay vẫn có quan niệm ngành nước phải do cơ quan công quyền đảm nhiệm nên không được thương mại hóa như ở châu Âu. Mãi đến năm 2002 mới mở cửa cho tư nhân nên Nhật thiếu kinh nghiệm quản lý và duy trì cơ sở. Đây chính là lý do Nhật có công nghệ nhưng lại đi sau các tập đoàn lớn. Các dự án khử mặn nước biển ở Trung Đông mà công ty thương mại Nhật tham gia hầu hết đều phải hợp tác với các ông lớn ngành nước. Việc cuối cùng Veolia cũng bắt đầu vận hành nhà máy nước sạch và quản lý xử lý nước thải tại Nhật chẳng có gì lạ. Để bắt kịp sự chậm trễ trong kinh doanh nước, Nhật Bản cần nỗ lực rất nhiều."
+      }
+    ],
+    "notes": [],
+    "questions": [
+      {
+        "q": "問1 世界の水の状況について述べているのはどれか。",
+        "q_vi": "Câu 1: Câu nào nêu đúng về tình hình nguồn nước trên thế giới?",
+        "options": [
+          "最も水不足で困っている国はシンガポールである。",
+          "2025年にはすべての国が水不足になる。",
+          "地球上には多量の水があるが人間が利用できる水はわずかである。",
+          "21世紀は石油より水のほうが高くなる。"
+        ],
+        "correctIndex": 2,
+        "explanation": "<strong>Đáp án 3 đúng:</strong> Đoạn 1 nêu rõ: Trái Đất có 1,4 tỷ km³ nước, nhưng 98% là nước biển, lượng thực tế con người dùng được chỉ có <strong>1%</strong> (わずか1%にしかならない)."
+      },
+      {
+        "q": "問2 水ビジネスについて述べているのはどれか。",
+        "q_vi": "Câu 2: Câu nào nêu đúng về kinh doanh nước?",
+        "options": [
+          "日本がメージャーに追いつくことは不可能である。",
+          "日本の技術はメジャーに比べておとっている。",
+          "日本は技術力を第一に考えるべきである。",
+          "日本もメジャーのようなやり方をしたほうがいい。"
+        ],
+        "correctIndex": 3,
+        "explanation": "<strong>Đáp án 4 đúng:</strong> Đoạn 4 khẳng định rõ: <strong>「ビジネスとしてはメジャーのように水の製造から販売までを含めた事業を売り込む必要がある。」</strong> (Nhật Bản cần triển khai trọn gói từ sản xuất đến bán hàng giống như các ông lớn)."
+      },
+      {
+        "q": "問3 本文の内容と合っているのはどれか。",
+        "q_vi": "Câu 3: Nội dung nào khớp với bài văn?",
+        "options": [
+          "シンガポールは海外に売るために水対策を始めた。",
+          "水不足と食糧危機には関係がある。",
+          "ますますメジャーが世界の水を支配するようになる。",
+          "自分の国の水道事業をメジャーに任せるのは危険だ。"
+        ],
+        "correctIndex": 1,
+        "explanation": "<strong>Đáp án 2 đúng:</strong> Cuối đoạn 1 nêu rõ: <strong>「水は作物を作るのにも必要なので食糧危機も起きる恐れがある。」</strong> (thiếu nước và khủng hoảng lương thực có mối liên hệ mật thiết)."
+      }
+    ],
+    "vocab": [
+      {
+        "word": "ぴんと来ない",
+        "hira": "ぴんとこない",
+        "hv": "",
+        "meaning": "khó hình dung, không cảm nhận được ngay"
+      },
+      {
+        "word": "淡水化",
+        "hira": "たんすいか",
+        "hv": "ĐẠM THỦY HÓA",
+        "meaning": "khử mặn (nước biển thành nước ngọt)"
+      },
+      {
+        "word": "莫大な",
+        "hira": "ばくだいな",
+        "hv": "MẠC ĐẠI",
+        "meaning": "khổng lồ, to lớn"
+      },
+      {
+        "word": "徴収",
+        "hira": "ちょうしゅう",
+        "hv": "TRƯNG THU",
+        "meaning": "thu (phí, thuế)"
+      },
+      {
+        "word": "遅れを取る",
+        "hira": "おくれをとる",
+        "hv": "TRÌ THỦ",
+        "meaning": "bị tụt hậu, đi sau"
+      }
+    ]
+  }
+];
+    let currentIdx = 0;
+    let fontSize = 17.5;
+    let showTrans = false;
+    let showExp = false;
+    let showVocab = false;
+    let selectedMap = {};
+    let isFinished = false;
+
+    function createPetals() {
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        const s = Math.random() * 10 + 8;
+        p.style.width = s + 'px';
+        p.style.height = (s * 0.72) + 'px';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (Math.random() * 8 + 8) + 's';
+        p.style.animationDelay = (Math.random() * 8) + 's';
+        document.body.appendChild(p);
+      }
+    }
+
+    function changeFont(delta) {
+      fontSize = Math.max(14, Math.min(25, fontSize + delta));
+      document.documentElement.style.setProperty('--reading-size', fontSize + 'px');
+    }
+
+    function selectExercise(idx) {
+      isFinished = false; currentIdx = idx; showTrans = false; showExp = false; showVocab = false; render();
+    }
+
+    function goStep(dir) {
+      if (isFinished && dir === -1) { selectExercise(data.length - 1); return; }
+      const next = currentIdx + dir;
+      if (next >= 0 && next < data.length) { selectExercise(next); }
+      else if (next === data.length && dir === 1) { showFinishScreen(); }
+    }
+
+    function showFinishScreen() {
+      isFinished = true;
+      let totalQ = 0; let correctCount = 0;
+      data.forEach((p, pIdx) => {
+        p.questions.forEach((q, qIdx) => {
+          totalQ++;
+          if (selectedMap[`${pIdx}-${qIdx}`] === q.correctIndex) correctCount++;
+        });
+      });
+      const percent = Math.round((correctCount / totalQ) * 100);
+      document.getElementById('finalScoreText').textContent = `Kết quả: ${correctCount} / ${totalQ} câu đúng (${percent}%)`;
+      document.getElementById('lessonContent').classList.add('hidden');
+      document.getElementById('finishScreen').classList.add('show');
+      document.getElementById('prevBtn').disabled = false;
+      document.getElementById('prevBtn').textContent = '← Xem lại bài cuối';
+      document.getElementById('nextBtn').style.display = 'none';
+      renderTabs();
+    }
+
+    function restartAll() { selectedMap = {}; selectExercise(0); }
+
+    function resetCurrent() {
+      data[currentIdx].questions.forEach((_, qIdx) => { delete selectedMap[`${currentIdx}-${qIdx}`]; });
+      showTrans = false; showExp = false; showVocab = false; render();
+    }
+
+    function pickOption(qIdx, optIdx) { selectedMap[`${currentIdx}-${qIdx}`] = optIdx; render(); }
+
+    function togglePanel(type) {
+      if (type === 'trans') showTrans = !showTrans;
+      if (type === 'exp') showExp = !showExp;
+      if (type === 'vocab') showVocab = !showVocab;
+      render();
+    }
+
+    function renderTabs() {
+      document.getElementById('navTabs').innerHTML = data.map((item, idx) => `
+        <button class="tab-btn ${(!isFinished && idx === currentIdx) ? 'active' : ''}" onclick="selectExercise(${idx})">
+          ${item.title}
+        </button>
+      `).join('');
+    }
+
+    function render() {
+      renderTabs();
+      const item = data[currentIdx];
+
+      const paragraphsHtml = item.paragraphs.map(p => `
+        <div class="paragraph-block">
+          <div class="jp-text">${p.jp}</div>
+          <div class="vi-trans ${showTrans ? 'show' : ''}"><strong>Dịch:</strong> ${p.vi}</div>
+        </div>
+      `).join('');
+
+      const notesHtml = item.notes && item.notes.length
+        ? `<div class="notes-box">${item.notes.map(n => `<div>${n}</div>`).join('')}</div>`
+        : '';
+
+      const questionsHtml = item.questions.map((qObj, qIdx) => {
+        const key = `${currentIdx}-${qIdx}`;
+        const chosen = selectedMap[key];
+        const answered = chosen !== undefined;
+        const optsHtml = qObj.options.map((opt, optIdx) => {
+          let cls = 'opt-btn';
+          if (answered) {
+            if (optIdx === qObj.correctIndex) cls += ' correct';
+            else if (optIdx === chosen) cls += ' wrong';
+          }
+          return `<button class="${cls}" ${answered ? 'disabled' : ''} onclick="pickOption(${qIdx}, ${optIdx})"><span class="opt-num">${optIdx + 1}</span><span>${opt}</span></button>`;
+        }).join('');
+        return `
+          <div class="question-card">
+            <div class="q-title">${qObj.q}</div>
+            <div class="q-vi ${showTrans ? 'show' : ''}">${qObj.q_vi}</div>
+            <div class="options-grid">${optsHtml}</div>
+            <div class="q-exp-box ${showExp ? 'show' : ''}"><strong>💡 Giải thích (Đáp án ${qObj.correctIndex + 1}):</strong> ${qObj.explanation}</div>
+          </div>
+        `;
+      }).join('');
+
+      const vocabRows = item.vocab.map(v => `
+        <tr><td><strong>${v.word}</strong></td><td>${v.hira}</td><td>${v.hv ? `<span class="hv-tag">${v.hv}</span>` : '—'}</td><td>${v.meaning}</td></tr>
+      `).join('');
+
+      document.getElementById('lessonContent').innerHTML = `
+        <div class="intro-box">
+          <strong>${item.intro}</strong>
+          <div class="vi-trans ${showTrans ? 'show' : ''}" style="margin-top:6px;">${item.intro_vi}</div>
+        </div>
+        <div class="passage-card">
+          <div class="passage-meta">
+            <span class="badge">${item.docType} • ${item.title}</span>
+            <span class="source-text">${item.source}</span>
+          </div>
+          ${paragraphsHtml}
+          ${notesHtml}
+        </div>
+        <div class="action-row">
+          <button class="toggle-btn ${showTrans ? 'active' : ''}" onclick="togglePanel('trans')">🇻🇳 ${showTrans ? 'Ẩn dịch tiếng Việt' : 'Hiện dịch tiếng Việt'}</button>
+          <button class="toggle-btn ${showExp ? 'active' : ''}" onclick="togglePanel('exp')">💡 ${showExp ? 'Ẩn giải thích đáp án' : 'Xem giải thích đáp án'}</button>
+          <button class="toggle-btn ${showVocab ? 'active' : ''}" onclick="togglePanel('vocab')">📚 ${showVocab ? 'Ẩn từ vựng mới' : 'Tra từ vựng mới'}</button>
+        </div>
+        ${questionsHtml}
+        <div class="panel ${showVocab ? 'show' : ''}">
+          <div class="panel-title">📚 Từ vựng mới cần lưu ý</div>
+          <table class="vocab-table">
+            <thead><tr><th>Từ vựng</th><th>Cách đọc</th><th>Hán Việt</th><th>Nghĩa tiếng Việt</th></tr></thead>
+            <tbody>${vocabRows}</tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById('lessonContent').classList.remove('hidden');
+      document.getElementById('finishScreen').classList.remove('show');
+      document.getElementById('prevBtn').disabled = currentIdx === 0;
+      document.getElementById('prevBtn').textContent = '← Bài trước';
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.style.display = 'inline-block';
+      nextBtn.disabled = false;
+      nextBtn.textContent = currentIdx === data.length - 1 ? 'Hoàn thành & xem kết quả 🎉' : 'Bài tiếp theo →';
+    }
+
+    createPetals();
+    render();
+  </script>
+</body>
+</html>
